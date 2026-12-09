@@ -13,7 +13,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.2</version>
+                <version>3.11.0</version>
                 <configuration>
                     <source>1.8</source>
                     <target>1.8</target>
@@ -35,12 +35,27 @@
         </plugins>
     </build>
 
+    <profiles>
+        <!-- JitPack builds with JDK 17 now: still Java 8 bytecode and Java 8 APIs
+             for the services that run on a Java 8 JRE. -->
+        <profile>
+            <id>release-8-on-newer-jdk</id>
+            <activation>
+                <jdk>[9,)</jdk>
+            </activation>
+            <properties>
+                <maven.compiler.release>8</maven.compiler.release>
+            </properties>
+        </profile>
+    </profiles>
+
     <dependencies>
 
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.8</version>
+            <!-- 1.18.30 also runs on the JDK 17 that JitPack now builds with. -->
+            <version>1.18.30</version>
             <optional>true</optional>
         </dependency>
         <dependency>
