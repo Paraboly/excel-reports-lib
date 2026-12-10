@@ -4,7 +4,7 @@ import lombok.Data;
 import org.apache.poi.common.usermodel.HyperlinkType;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.ss.util.CellRangeAddress;
-import org.apache.poi.ss.util.RegionUtil;
+import com.paraboly.reportlib.utils.RegionBorders;
 import org.apache.poi.xddf.usermodel.chart.*;
 import org.apache.poi.xssf.usermodel.*;
 import java.awt.font.FontRenderContext;
@@ -449,10 +449,10 @@ public class GenericReports {
 			if(columnSize >= 1 && reportData.mergeTwoRow==true) {
 				CellRangeAddress region = new CellRangeAddress(offsetYCounter, offsetYCounter+1, startOffsetX, startOffsetX + columnSize - 1);
 				sheet.addMergedRegionUnsafe(region);
-				RegionUtil.setBorderBottom(BorderStyle.THIN, region, sheet);
-				RegionUtil.setBorderTop(BorderStyle.THIN, region, sheet);
-				RegionUtil.setBorderLeft(BorderStyle.THIN, region, sheet);
-				RegionUtil.setBorderRight(BorderStyle.THIN, region, sheet);
+				RegionBorders.setBorderBottom(BorderStyle.THIN, region, sheet);
+				RegionBorders.setBorderTop(BorderStyle.THIN, region, sheet);
+				RegionBorders.setBorderLeft(BorderStyle.THIN, region, sheet);
+				RegionBorders.setBorderRight(BorderStyle.THIN, region, sheet);
 				offsetYCounter += 2;
 
 				sheet.getRow(columnHeaderRow.getRowNum() + 1).setHeight((short) height);
@@ -467,10 +467,10 @@ public class GenericReports {
 				if(!isMerged){
 					CellRangeAddress region = new CellRangeAddress(offsetYCounter, offsetYCounter, startOffsetX, startOffsetX + columnSize - 1);
 					sheet.addMergedRegionUnsafe(region);
-					RegionUtil.setBorderBottom(BorderStyle.THIN, region, sheet);
-					RegionUtil.setBorderTop(BorderStyle.THIN, region, sheet);
-					RegionUtil.setBorderLeft(BorderStyle.THIN, region, sheet);
-					RegionUtil.setBorderRight(BorderStyle.THIN, region, sheet);
+					RegionBorders.setBorderBottom(BorderStyle.THIN, region, sheet);
+					RegionBorders.setBorderTop(BorderStyle.THIN, region, sheet);
+					RegionBorders.setBorderLeft(BorderStyle.THIN, region, sheet);
+					RegionBorders.setBorderRight(BorderStyle.THIN, region, sheet);
 				}
 				offsetYCounter += 1;
 			}
@@ -509,10 +509,10 @@ public class GenericReports {
 					if(reportName != null && reportName.equals(" YILLARA GÖRE ÖN MALİ K.(GÜNCEL)")){
 						CellRangeAddress region = new CellRangeAddress(i + offsetYCounter, i + offsetYCounter + 1, startOffsetX, startOffsetX + columnSize - 1);
 						sheet.addMergedRegionUnsafe(region);
-						RegionUtil.setBorderBottom(BorderStyle.THIN, region, sheet);
-						RegionUtil.setBorderTop(BorderStyle.THIN, region, sheet);
-						RegionUtil.setBorderLeft(BorderStyle.THIN, region, sheet);
-						RegionUtil.setBorderRight(BorderStyle.THIN, region, sheet);
+						RegionBorders.setBorderBottom(BorderStyle.THIN, region, sheet);
+						RegionBorders.setBorderTop(BorderStyle.THIN, region, sheet);
+						RegionBorders.setBorderLeft(BorderStyle.THIN, region, sheet);
+						RegionBorders.setBorderRight(BorderStyle.THIN, region, sheet);
 						offsetYCounter++;
 						notDeflator = false;
 					}
@@ -521,10 +521,10 @@ public class GenericReports {
 					if (i != data.size() || !disableBottomRow){
 						CellRangeAddress region = new CellRangeAddress(i + offsetYCounter, i + offsetYCounter, startOffsetX, startOffsetX + columnSize - 1);
 						sheet.addMergedRegionUnsafe(region);
-						RegionUtil.setBorderBottom(BorderStyle.THIN, region, sheet);
-						RegionUtil.setBorderTop(BorderStyle.THIN, region, sheet);
-						RegionUtil.setBorderLeft(BorderStyle.THIN, region, sheet);
-						RegionUtil.setBorderRight(BorderStyle.THIN, region, sheet);
+						RegionBorders.setBorderBottom(BorderStyle.THIN, region, sheet);
+						RegionBorders.setBorderTop(BorderStyle.THIN, region, sheet);
+						RegionBorders.setBorderLeft(BorderStyle.THIN, region, sheet);
+						RegionBorders.setBorderRight(BorderStyle.THIN, region, sheet);
 					}
 				}
 				XSSFCell dataCell = dataRow.createCell(startOffsetX);
@@ -1029,10 +1029,10 @@ public class GenericReports {
 			Row totalRow = sheet.createRow(offsetY);
 			CellRangeAddress region = new CellRangeAddress(offsetY, offsetY, startOffsetX, startOffsetX + 1);
 			sheet.addMergedRegionUnsafe(region);
-			RegionUtil.setBorderBottom(BorderStyle.MEDIUM, region, sheet);
-			RegionUtil.setBorderTop(BorderStyle.MEDIUM, region, sheet);
-			RegionUtil.setBorderLeft(BorderStyle.MEDIUM, region, sheet);
-			RegionUtil.setBorderRight(BorderStyle.MEDIUM, region, sheet);
+			RegionBorders.setBorderBottom(BorderStyle.MEDIUM, region, sheet);
+			RegionBorders.setBorderTop(BorderStyle.MEDIUM, region, sheet);
+			RegionBorders.setBorderLeft(BorderStyle.MEDIUM, region, sheet);
+			RegionBorders.setBorderRight(BorderStyle.MEDIUM, region, sheet);
 			Cell titleCell = totalRow.createCell(startOffsetX);
 			titleCell.setCellValue(reportData.getTotalSumTitle());
 			titleCell.setCellStyle(getHeaderRowStyle(sheet, reportData.headerFontSize));
