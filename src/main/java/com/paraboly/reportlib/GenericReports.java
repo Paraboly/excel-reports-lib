@@ -491,6 +491,10 @@ public class GenericReports {
 			}
 
 
+			// One style per row colour in this column: a style per cell made
+			// POI compare every new fill with the stored ones (most of the
+			// time of a coloured report) and left thousands of equal styles.
+			Map<String, XSSFCellStyle> rowColorStyles = new HashMap<>();
 			for (int i = 0; i <= data.size(); i++) {
 				XSSFRow dataRow = sheet.getRow(i + offsetYCounter);
 				if(dataRow == null) {
@@ -562,14 +566,19 @@ public class GenericReports {
 						} catch (NoSuchMethodException e) {
 							e.printStackTrace();
 						}
-						XSSFCellStyle xssfCellStyle = (XSSFCellStyle) sheet.getWorkbook().createCellStyle();
-						xssfCellStyle.cloneStyleFrom(columnStyle);
+						XSSFCellStyle xssfCellStyle = rowColorStyles.get(color);
+						if (xssfCellStyle == null) {
+							java.awt.Color fill = java.awt.Color.decode(color);
+							xssfCellStyle = (XSSFCellStyle) sheet.getWorkbook().createCellStyle();
+							xssfCellStyle.cloneStyleFrom(columnStyle);
 
-//						DataFormatter formatter = new DataFormatter(Locale.forLanguageTag("tr-TR"));
-//						formatter.addFormat("#.##0", new DecimalFormat("#.##0"));
+//							DataFormatter formatter = new DataFormatter(Locale.forLanguageTag("tr-TR"));
+//							formatter.addFormat("#.##0", new DecimalFormat("#.##0"));
 
-						xssfCellStyle.setFillForegroundColor(new XSSFColor((java.awt.Color.decode(color))));
-						xssfCellStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+							xssfCellStyle.setFillForegroundColor(new XSSFColor(fill));
+							xssfCellStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+							rowColorStyles.put(color, xssfCellStyle);
+						}
 						dataCell.setCellStyle(xssfCellStyle);
 //						formatter.formatCellValue(dataCell);
 					} else {
