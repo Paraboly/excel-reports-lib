@@ -12,9 +12,11 @@ import java.io.InputStream;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 
@@ -231,6 +233,10 @@ public class GenericReports {
 			offsetYCounter += 1;
 			columnHeaderRow.setHeight((short) -1);
 
+			// One style per row colour in this column: a style per cell made
+			// POI compare every new fill with the stored ones (most of the
+			// time of a coloured report) and left thousands of equal styles.
+			Map<String, XSSFCellStyle> rowColorStyles = new HashMap<>();
 			for (int i = 0; i <= data.size(); i++) {
 				Row dataRow = sheet.getRow(i + offsetYCounter);
 				if(dataRow == null) {
@@ -266,11 +272,16 @@ public class GenericReports {
 						} catch (NoSuchMethodException e) {
 							e.printStackTrace();
 						}
-						XSSFCellStyle xssfCellStyle = (XSSFCellStyle) sheet.getWorkbook().createCellStyle();
-						xssfCellStyle.cloneStyleFrom(columnStyle);
+						XSSFCellStyle xssfCellStyle = rowColorStyles.get(color);
+						if (xssfCellStyle == null) {
+							java.awt.Color fill = java.awt.Color.decode(color);
+							xssfCellStyle = (XSSFCellStyle) sheet.getWorkbook().createCellStyle();
+							xssfCellStyle.cloneStyleFrom(columnStyle);
 
-						xssfCellStyle.setFillForegroundColor(new XSSFColor((java.awt.Color.decode(color))));
-						xssfCellStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+							xssfCellStyle.setFillForegroundColor(new XSSFColor(fill));
+							xssfCellStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+							rowColorStyles.put(color, xssfCellStyle);
+						}
 						dataCell.setCellStyle(xssfCellStyle);
 					} else {
 						dataCell.setCellStyle(columnStyle);
